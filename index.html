@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110f0d">
+  <title>ذكرى لا تُنسى | Timeless Memory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#110f0d;--gold:#d4af6a;--light:#f0d8a8;--ivory:#f7f3ec;--muted:#b5aba0;--line:rgba(212,175,106,.28)}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{background:var(--bg);color:var(--ivory);font:16px/1.7 Tajawal,sans-serif;min-height:100vh;overflow-x:hidden}
+    .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 20% 15%,rgba(212,175,106,.12),transparent 45%),radial-gradient(circle at 80% 85%,rgba(212,175,106,.09),transparent 50%),linear-gradient(180deg,#110f0d,#191512 50%,#0e0c0a)}
+    #goldDust{position:fixed;inset:0;z-index:1;pointer-events:none}
+    #intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:radial-gradient(circle,#1e1914,#0d0b09);transition:opacity 1s,transform 1s,visibility 1s}
+    #intro.hide{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
+    .badge{font:500 .8rem 'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold);border:1px solid var(--line);padding:6px 18px;border-radius:99px;margin-bottom:24px}
+    h1,h2,.quote{font-family:Amiri,serif}.intro-title{font-size:clamp(2rem,7vw,3rem);line-height:1.4;margin-bottom:12px}.intro-title span{background:linear-gradient(135deg,#f5e2ba,var(--gold),#b3873f);background-clip:text;color:transparent}
+    .intro-sub{max-width:310px;color:var(--muted);margin-bottom:38px}
+    button{font:inherit;cursor:pointer}.unlock,.pill{border:1px solid var(--line);border-radius:99px;padding:12px 24px;color:#16120d;background:linear-gradient(135deg,#e7ca8e,#c69a4b);font-weight:700}
+    #content{position:relative;z-index:2;max-width:540px;margin:auto;padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 110px);opacity:0;transform:translateY(20px);transition:opacity 1s .2s,transform 1s .2s}
+    #content.visible{opacity:1;transform:none}header{text-align:center;padding:18px 0 28px}.brand{font:500 .85rem 'Cormorant Garamond',serif;letter-spacing:5px;color:var(--gold);margin-bottom:10px}header h1{font-size:2.1rem}.divider{color:var(--gold);margin:14px auto}
+    .music,.quote,.photo{background:rgba(255,250,240,.04);border:1px solid var(--line);border-radius:20px;margin-bottom:28px}.music{padding:14px;background:rgba(28,24,20,.85)}.music-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.song{font-weight:700}.artist{font-size:.8rem;color:var(--light)}.toggle{background:rgba(212,175,106,.14);border:1px solid var(--line);color:var(--light);padding:6px 12px;border-radius:99px}
+    .yt{position:relative;width:100%;padding-bottom:56.25%;border-radius:14px;overflow:hidden;background:#000}.yt iframe,.yt #yt-player{position:absolute;inset:0;width:100%;height:100%;border:0}.quote{text-align:center;padding:24px 20px}.quote p{font-size:1.25rem;line-height:1.9}.date{color:var(--gold);font: .9rem 'Cormorant Garamond',serif;letter-spacing:2px;margin-top:12px}
+    .section{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.section h2{color:var(--light);font-size:1.45rem}.section span{font: .82rem 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--muted)}.gallery{display:grid;grid-template-columns:1fr;gap:18px}.photo{overflow:hidden;opacity:0;transform:translateY(20px);transition:.7s}.photo.show{opacity:1;transform:none}.frame{aspect-ratio:4/5;background:linear-gradient(145deg,#211b14,#100e0c);display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}.frame img{width:100%;height:100%;object-fit:cover;display:block}.caption{padding:13px 18px;display:flex;justify-content:space-between;gap:10px}.caption p{font-size:.94rem}.num{color:var(--gold);font: .9rem 'Cormorant Garamond',serif}
+    footer{text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid rgba(212,175,106,.15);color:var(--muted);font-size:.85rem}footer strong{color:var(--light);font: .95rem 'Cormorant Garamond',serif;letter-spacing:2px}.floating{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:50%;transform:translateX(-50%);z-index:50;display:none;align-items:center;gap:12px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(20,17,14,.9);white-space:nowrap}.floating.visible{display:flex}.play{width:34px;height:34px;border:0;border-radius:50%;background:linear-gradient(135deg,#e7ca8e,#c69a4b)}
+    #lightbox{position:fixed;inset:0;z-index:200;background:rgba(8,7,6,.94);display:none;align-items:center;justify-content:center;padding:20px}#lightbox.open{display:flex}#lightbox img{max-width:100%;max-height:84vh;border-radius:16px}.close{position:absolute;top:20px;left:20px;width:40px;height:40px;border-radius:50%;color:var(--ivory);background:#333;border:1px solid var(--line)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient"></div><canvas id="goldDust" aria-hidden="true"></canvas>
+  <section id="intro"><div class="badge">NFC MEMORY • LUSTR</div><h1 class="intro-title">لمسة واحدة...<br><span>تجمع أجمل لحظاتنا</span></h1><p class="intro-sub">قطعة صُممت لتحتفظ بأغلى الذكريات وتبقيها قريبة من قلبك دائماً</p><button class="unlock" id="openBtn">افتح الذكريات ✦</button></section>
+  <main id="content">
+    <header><div class="brand">ETERNAL MOMENTS</div><h1>حكايتنا بالذهب والذكرى</h1><div class="divider">✦</div></header>
+    <section class="music"><div class="music-head"><div><div class="song">أحلى رسمة</div><div class="artist">فضل شاكر • Fadel Chaker</div></div><button class="toggle" id="toggleVideoBtn">إخفاء الفيديو</button></div><div class="yt" id="ytContainer"><div id="yt-player"></div></div></section>
+    <section class="quote"><p>«إلا وأنا معاك بحس بروحي طايرة...<br>وبعض اللحظات تستحق أن تُحفظ للأبد.»</p><div class="date">FOREVER • 2026</div></section>
+    <div class="section"><h2>أجمل اللقطات</h2><span>COLLECTION</span></div>
+    <div class="gallery" id="gallery">
+      <article class="photo" onclick="openLightbox('1.jpg')"><div class="frame"><img src="1.jpg" alt="ذكرى 1" loading="lazy" onerror="this.replaceWith(document.createTextNode('أضف الصورة 1.jpg إلى المستودع'))"></div><div class="caption"><p>تفاصيل ذهبية تروي حكاية أناقة</p><span class="num">01</span></div></article>
+      <article class="photo" onclick="openLightbox('2.jpg')"><div class="frame"><img src="2.jpg" alt="ذكرى 2" loading="lazy" onerror="this.replaceWith(document.createTextNode('أضف الصورة 2.jpg إلى المستودع'))"></div><div class="caption"><p>بريقٌ يشبه جمال هذه اللحظة</p><span class="num">02</span></div></article>
+      <article class="photo" onclick="openLightbox('3.jpg')"><div class="frame"><img src="3.jpg" alt="ذكرى 3" loading="lazy" onerror="this.replaceWith(document.createTextNode('أضف الصورة 3.jpg إلى المستودع'))"></div><div class="caption"><p>ذكرى تبقى قريبة من اليد والقلب</p><span class="num">03</span></div></article>
+      <article class="photo" onclick="openLightbox('4.jpg')"><div class="frame"><img src="4.jpg" alt="ذكرى 4" loading="lazy" onerror="this.replaceWith(document.createTextNode('أضف الصورة 4.jpg إلى المستودع'))"></div><div class="caption"><p>إشراقة خاصة في كل تفصيلة</p><span class="num">04</span></div></article>
+      <article class="photo" onclick="openLightbox('5.jpg')"><div class="frame"><img src="5.jpg" alt="ذكرى 5" loading="lazy" onerror="this.replaceWith(document.createTextNode('أضف الصورة 5.jpg إلى المستودع'))"></div><div class="caption"><p>لحظة مميزة لا ينساها الزمن</p><span class="num">05</span></div></article>
+      <article class="photo" onclick="openLightbox('6.jpg')"><div class="frame"><img src="6.jpg" alt="ذكرى 6" loading="lazy" onerror="this.replaceWith(document.createTextNode('أضف الصورة 6.jpg إلى المستودع'))"></div><div class="caption"><p>فخامة الذهب ودفء الذكريات</p><span class="num">06</span></div></article>
+    </div>
+    <footer>صُمم بكل حب • <strong>NFC MEMORIES</strong></footer>
+  </main>
+  <div class="floating" id="floatingBar"><button class="play" id="playPauseBtn">▶</button><span>فضل شاكر - أحلى رسمة</span></div>
+  <div id="lightbox" onclick="closeLightbox()"><button class="close" aria-label="إغلاق">✕</button><img id="lightboxImg" src="" alt="عرض الصورة"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const YOUTUBE_VIDEO_ID="dk2tFHCWb2s";let ytPlayer=null,isPlaying=false;
+    function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player("yt-player",{videoId:YOUTUBE_VIDEO_ID,playerVars:{playsinline:1,rel:0,modestbranding:1,loop:1,playlist:YOUTUBE_VIDEO_ID},events:{onStateChange:onPlayerStateChange}})}
+    function onPlayerStateChange(event){isPlaying=event.data===YT.PlayerState.PLAYING;document.getElementById("playPauseBtn").textContent=isPlaying?"❚❚":"▶"}
+    document.getElementById("openBtn").addEventListener("click",()=>{document.getElementById("intro").classList.add("hide");document.getElementById("content").classList.add("visible");document.getElementById("floatingBar").classList.add("visible");if(ytPlayer){ytPlayer.unMute();ytPlayer.playVideo()}revealPhotos()});
+    document.getElementById("playPauseBtn").addEventListener("click",()=>{if(!ytPlayer)return;isPlaying?ytPlayer.pauseVideo():ytPlayer.playVideo()});
+    let videoVisible=true;document.getElementById("toggleVideoBtn").addEventListener("click",(event)=>{videoVisible=!videoVisible;document.getElementById("ytContainer").style.display=videoVisible?"block":"none";event.currentTarget.textContent=videoVisible?"إخفاء الفيديو":"إظهار الفيديو"});
+    function revealPhotos(){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add("show")}),{threshold:.12});document.querySelectorAll(".photo").forEach(card=>observer.observe(card))}
+    function openLightbox(src){const image=document.getElementById("lightboxImg");image.onerror=()=>{document.getElementById("lightbox").classList.remove("open")};image.src=src;document.getElementById("lightbox").classList.add("open")}
+    function closeLightbox(){document.getElementById("lightbox").classList.remove("open")}
+    const canvas=document.getElementById("goldDust"),ctx=canvas.getContext("2d");let particles=[];
+    function resize(){const ratio=window.devicePixelRatio||1;canvas.width=innerWidth*ratio;canvas.height=innerHeight*ratio;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(ratio,0,0,ratio,0,0)}
+    window.addEventListener("resize",resize);resize();for(let i=0;i<38;i++)particles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,s:Math.random()*.35+.1,a:Math.random()*.5+.15});
+    function animateDust(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of particles){p.y-=p.s;if(p.y< -10){p.y=innerHeight+10;p.x=Math.random()*innerWidth}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(212,175,106,${p.a})`;ctx.fill()}requestAnimationFrame(animateDust)}animateDust();
+  </script>
+</body>
+</html>
